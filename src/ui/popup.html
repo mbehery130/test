@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoolin Hitter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --gold:        #f5c542;
+            --gold-dim:    rgba(245,197,66,0.12);
+            --gold-glow:   rgba(245,197,66,0.40);
+            --gold-border: rgba(245,197,66,0.32);
+            --bg-0: #050508;
+            --bg-1: #08080f;
+            --text-1: #f0f0fa;
+            --text-2: #9090b8;
+            --font: 'Inter', -apple-system, sans-serif;
+            --mono: 'JetBrains Mono', monospace;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html, body {
+            width: 220px;
+            background: var(--bg-0);
+            font-family: var(--font);
+            color: var(--text-1);
+            overflow: hidden;
+        }
+
+        .wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 20px 20px;
+            gap: 16px;
+        }
+
+        /* Logo */
+        .logo {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(140deg, #7a4800, #c98a00, #f5c542);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; font-weight: 900; color: #100600;
+            box-shadow: 0 0 18px rgba(245,197,66,0.50), 0 0 0 1px rgba(245,197,66,0.30);
+            animation: breathe 3s ease-in-out infinite;
+            letter-spacing: -0.05em;
+        }
+        @keyframes breathe {
+            0%,100% { box-shadow: 0 0 14px rgba(245,197,66,0.45), 0 0 0 1px rgba(245,197,66,0.28); }
+            50%      { box-shadow: 0 0 26px rgba(245,197,66,0.65), 0 0 0 1px rgba(245,197,66,0.45); }
+        }
+
+        /* Brand */
+        .brand {
+            text-align: center;
+        }
+        .brand-name {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(90deg, #fff8e0 0%, #f5c542 60%, #ffd700 100%);
+            background-clip: text; -webkit-background-clip: text; color: transparent;
+            display: block;
+            line-height: 1;
+        }
+        .brand-sub {
+            font-size: 9px;
+            font-weight: 500;
+            color: var(--text-2);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-top: 4px;
+            font-family: var(--mono);
+        }
+
+        /* Open Dashboard Button */
+        .open-btn {
+            width: 100%;
+            height: 42px;
+            border: none;
+            border-radius: 10px;
+            font-family: var(--font);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.2s var(--ease);
+            background: linear-gradient(135deg, #6e4400 0%, #c07800 45%, #f5c542 100%);
+            color: #0f0700;
+            box-shadow:
+                inset 0 1px 0 rgba(255,255,255,0.18),
+                0 4px 20px rgba(245,197,66,0.45),
+                0 0 0 1px rgba(245,197,66,0.20);
+        }
+        .open-btn::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 50%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.10), transparent);
+            pointer-events: none;
+        }
+        .open-btn:hover {
+            transform: translateY(-1.5px);
+            box-shadow:
+                inset 0 1px 0 rgba(255,255,255,0.18),
+                0 7px 28px rgba(245,197,66,0.60),
+                0 0 0 1px rgba(245,197,66,0.32);
+        }
+        .open-btn:active { transform: translateY(0); }
+
+        .btn-icon { font-size: 14px; }
+
+        /* Status dot */
+        .status-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 8px var(--gold-glow);
+            animation: dot-pulse 2.5s ease-in-out infinite;
+        }
+        @keyframes dot-pulse {
+            0%,100% { box-shadow: 0 0 6px var(--gold-glow); }
+            50%      { box-shadow: 0 0 14px var(--gold-glow); }
+        }
+        .status-txt {
+            font-size: 9px;
+            font-weight: 600;
+            color: var(--text-2);
+            font-family: var(--mono);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div class="wrap">
+
+        <!-- Logo -->
+        <div class="logo">SH</div>
+
+        <!-- Brand -->
+        <div class="brand">
+            <span class="brand-name">Shoolin Hitter</span>
+            <div class="brand-sub">Pro Edition</div>
+        </div>
+
+        <!-- Open Dashboard -->
+        <button class="open-btn" id="open-dashboard-btn">
+            <span class="btn-icon">⚡</span>
+            Open Dashboard
+        </button>
+
+        <!-- Status -->
+        <div class="status-row">
+            <div class="dot"></div>
+            <span class="status-txt" id="status-txt">Ready</span>
+        </div>
+
+    </div>
+
+    <!-- Hidden legacy elements required by popup.js -->
+    <input type="text"     id="bin-input"          class="hidden">
+    <input type="checkbox" id="toggle-btn"          class="hidden">
+    <input type="checkbox" id="stealth-mode-btn"    class="hidden">
+    <input type="checkbox" id="three-d-btn"         class="hidden">
+    <button                id="toggle-start-btn"    class="hidden"></button>
+    <button                id="stop-btn"            class="hidden"></button>
+    <div                   id="spam-status-text"    class="hidden"></div>
+    <div                   id="stat-hits"           class="hidden">0</div>
+    <div                   id="stat-checkouts"      class="hidden">0</div>
+    <div                   id="mini-terminal"       class="hidden"></div>
+    <div                   id="status-badge"        class="hidden"></div>
+    <div                   id="status-dot"          class="hidden"></div>
+    <div                   id="three-d-toggle"      class="hidden"></div>
+    <div                   id="stealth-toggle"      class="hidden"></div>
+    <div                   id="settings-btn"        class="hidden"></div>
+
+    <script type="module" src="popup.js"></script>
+    <script type="module" src="popup-init.js"></script>
+</body>
+</html>
